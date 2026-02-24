@@ -1,0 +1,48 @@
+doctype html
+html(lang="ru")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Задачи
+    link(rel="stylesheet", href="/static/index.css")
+  body
+    .noise
+    .container
+      header.header
+        h1 задачи
+          span.dot .
+        p.subtitle#counter= `${todos.length} ${todos.length === 1 ? 'задача' : 'задач'}`
+
+      form#todo-form(autocomplete="off")
+        .input-wrap
+          input#todo-title(type="text" placeholder="что нужно сделать?")
+          button(type="submit" aria-label="Добавить")
+            svg(width="20" height="20" viewBox="0 0 20 20" fill="none")
+              path(d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round")
+        p#error-message
+
+      .filters
+        button.filter.active(data-filter="all") Все
+        button.filter(data-filter="active") Активные
+        button.filter(data-filter="done") Готовые
+
+      ul#todo-list
+        each todo in todos
+          li.todo-item(class=todo.completed ? 'completed' : '' data-id=todo.id)
+            input.todo-checkbox(type="checkbox" checked=todo.completed)
+            span.todo-title= todo.title
+            .actions
+              button.todo-edit(title="Редактировать")
+                svg(viewBox="0 0 16 16" fill="none")
+                  path(d="M11.5 2.5l2 2M2 14l1-4L11.5 1.5l2 2L5 12l-4 1z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round")
+              button.todo-delete(title="Удалить")
+                svg(viewBox="0 0 16 16" fill="none")
+                  path(d="M3 4h10M6 4V3a1 1 0 011-1h2a1 1 0 011 1v1M5 4v9a1 1 0 001 1h4a1 1 0 001-1V4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round")
+
+      footer.footer#footer(style=todos.length > 0 ? '' : 'display:none')
+        span#remaining= `${todos.filter(t => !t.completed).length} осталось`
+        button#clear-done.clear-btn(style=todos.some(t => t.completed) ? '' : 'display:none') Очистить готовые
+
+    script.
+      window.__INITIAL_TODOS__ = !{JSON.stringify(todos)};
+    script(src="/static/index.js")
